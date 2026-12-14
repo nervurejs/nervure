@@ -2,9 +2,22 @@
 
 Avatars from the [nervure](https://nervurejs.github.io) family. They are made of the 46 vector parts of [« Avatar Illustration System »](https://www.figma.com/community/file/829741575478342595) by Micah Lanier. The parts are exported from the Figma file without change. Plain JavaScript and a web component. No dependency.
 
+## Install
+
 ```bash
 npm install @nervure/avatars
+yarn add @nervure/avatars
+pnpm add @nervure/avatars
+bun add @nervure/avatars
 ```
+
+Or with no build step, one script tag. It defines `<nv-avatar>` and the global `nervureAvatars`:
+
+```html
+<script src="https://unpkg.com/@nervure/avatars/cdn/nervure-avatars.min.js"></script>
+```
+
+## Use
 
 ```js
 import { avatarSvg, avatar, partsFromSeed } from '@nervure/avatars';

@@ -12,6 +12,7 @@ description: "The 1,595 Fluent Emoji of Microsoft as SVG, in color, flat and hig
 
 ```sh
 npm install @nervure/emoji
+npm install @nervure/emoji-color   # only to serve the color files yourself
 ```
 
 <ClientOnly><EmojiDemo /></ClientOnly>

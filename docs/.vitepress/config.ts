@@ -14,7 +14,7 @@ const datetime = (file: string) => fileURLToPath(new URL(`../../packages/datetim
 const avatars = (file: string) => fileURLToPath(new URL(`../../packages/avatars/src/${file}`, import.meta.url));
 const emoji = (file: string) => fileURLToPath(new URL(`../../packages/emoji/src/${file}`, import.meta.url));
 /** The SVG files of Fluent Emoji, served by the site at /emoji-files/svg/ (not from npm: the site shows the branch). */
-const emojiFiles = fileURLToPath(new URL('../../packages/emoji/svg', import.meta.url));
+const emojiFiles = [fileURLToPath(new URL('../../packages/emoji/svg', import.meta.url)), fileURLToPath(new URL('../../packages/emoji-color/svg', import.meta.url))];
 const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
 /** Sections with an image of their own when shared: docs/public/og/<section>.png. */
 const ogSections = ['maps', 'icons', 'datetime', 'dashboards', 'guide', 'compare', 'ai'];
@@ -52,8 +52,9 @@ export default defineConfig({
         name: 'nervure-emoji-files',
         configureServer(server) {
           server.middlewares.use('/emoji-files/svg/', (req, res, next) => {
-            const file = join(emojiFiles, decodeURIComponent((req.url ?? '').split('?')[0]!));
-            if (!file.startsWith(emojiFiles) || !existsSync(file)) return next();
+            const path = decodeURIComponent((req.url ?? '').split('?')[0]!);
+            const file = emojiFiles.map((root) => join(root, path)).find((f, i) => f.startsWith(emojiFiles[i]!) && existsSync(f));
+            if (!file) return next();
             res.setHeader('Content-Type', 'image/svg+xml');
             createReadStream(file).pipe(res);
           });
@@ -72,9 +73,9 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'author', content: 'Ali Ben Macha' }],
   ],
-  // In the built site, the emoji files are copied next to the pages
+  // In the built site, the emoji files (of @nervure/emoji and @nervure/emoji-color) are copied next to the pages
   buildEnd(site) {
-    cpSync(emojiFiles, join(site.outDir, 'emoji-files/svg'), { recursive: true });
+    for (const root of emojiFiles) cpSync(root, join(site.outDir, 'emoji-files/svg'), { recursive: true });
   },
   transformPageData(page) {
     const p = page.params;

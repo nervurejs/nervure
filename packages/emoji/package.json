@@ -1,7 +1,7 @@
 {
   "name": "@nervure/emoji",
   "version": "0.1.0",
-  "description": "Fluent Emoji in the nervure family: the 1,595 emoji of Microsoft in their three vector styles (color, flat, high contrast) with skin tones, as the original SVG files. Search, glyph lookup, <img>, web component and Twemoji-like text replacement. No dependency.",
+  "description": "Fluent Emoji in the nervure family: the 1,595 emoji of Microsoft in their three vector styles (color, flat, high contrast) with skin tones, as the original SVG files (color in @nervure/emoji-color). Search, glyph lookup, <img>, web component and Twemoji-like text replacement. No dependency.",
   "keywords": [
     "emoji",
     "fluent-emoji",
@@ -59,6 +59,14 @@
     "types": "tsc -p tsconfig.json",
     "check": "npm run types && npm run build && npm test",
     "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@nervure/emoji-color": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@nervure/emoji-color": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=20"

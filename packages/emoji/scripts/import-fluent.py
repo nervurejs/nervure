@@ -6,7 +6,9 @@ styles = {'Color': 'color', 'Flat': 'flat', 'High Contrast': 'high-contrast'}
 tones = {'Default': None, 'Light': 'light', 'Medium-Light': 'medium-light', 'Medium': 'medium', 'Medium-Dark': 'medium-dark', 'Dark': 'dark'}
 slug = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 out, seen, meta, n = os.path.join(pkg, 'svg'), {}, [], 0
-for st in styles.values(): os.makedirs(os.path.join(out, st), exist_ok=True)
+# The color style goes to the package next door, @nervure/emoji-color
+dirs = {st: os.path.join(pkg, '..', 'emoji-color', 'svg', st) if st == 'color' else os.path.join(out, st) for st in styles.values()}
+for d in dirs.values(): os.makedirs(d, exist_ok=True)
 for name in sorted(os.listdir(os.path.join(src, 'assets'))):
     d = os.path.join(src, 'assets', name)
     if not os.path.isdir(d): continue
@@ -19,7 +21,7 @@ for name in sorted(os.listdir(os.path.join(src, 'assets'))):
             style = styles[rel[-1]]
             tone = tones[rel[0]] if len(rel) == 2 else None
             if len(rel) == 2: toned = True
-            target = os.path.join(out, style, s + (f'-{tone}' if tone else '') + '.svg')
+            target = os.path.join(dirs[style], s + (f'-{tone}' if tone else '') + '.svg')
             assert target not in seen, (target, seen.get(target))
             seen[target] = os.path.join(root, f)
             shutil.copyfile(os.path.join(root, f), target); n += 1

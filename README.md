@@ -31,6 +31,7 @@
 | [`@nervure/datetime`](https://www.npmjs.com/package/@nervure/datetime) | Date and time picker: a day, a range, a week, a month, a quarter, a year or a time, in any time zone and 28 languages. HTML, web component, React and Vue | `npm install @nervure/datetime` |
 | [`@nervure/avatars`](https://www.npmjs.com/package/@nervure/avatars) | Avatars made of the 46 parts of « Avatar Illustration System » by Micah Lanier (CC BY 4.0), exported from Figma without change, and the 7 avatars of the file. SVG markup, DOM element and web component | `npm install @nervure/avatars` |
 | [`@nervure/emoji`](https://www.npmjs.com/package/@nervure/emoji) | Fluent Emoji: the 1,595 emoji of Microsoft in color, flat and high contrast, with skin tones, as the original SVG files. Search, glyph lookup, web component and Twemoji-like replacement | `npm install @nervure/emoji` |
+| [`@nervure/emoji-color`](https://www.npmjs.com/package/@nervure/emoji-color) | The color style of Fluent Emoji (3,145 SVG files), for `@nervure/emoji` when you serve the files yourself or read them on the server | `npm install @nervure/emoji-color` |
 | [`nervure/symfony`](https://packagist.org/packages/nervure/symfony) | Symfony UX bundle: Twig component and function, Stimulus, Turbo, Live Components ([guide](https://nervurejs.github.io/guide/symfony-laravel#symfony-nervure-symfony), [source](https://github.com/nervurejs/symfony)) | `composer require nervure/symfony` |
 | [`nervure/laravel`](https://packagist.org/packages/nervure/laravel) | Blade component and directive, Livewire ([guide](https://nervurejs.github.io/guide/symfony-laravel#laravel-nervure-laravel), [source](https://github.com/nervurejs/laravel)) | `composer require nervure/laravel` |
 | [`nervure`](https://www.npmjs.com/package/nervure) | The whole JavaScript family in one package: `nervure` is `@nervure/chart`, `nervure/icons` is `@nervure/icons`, `npx -y nervure` the MCP server ([details](https://nervurejs.github.io/guide/install#the-whole-family-nervure)) | `npm install nervure` |
@@ -69,6 +70,35 @@ Or one script tag:
 <script src="https://cdn.jsdelivr.net/npm/@nervure/chart@0.15"></script>
 <script src="https://unpkg.com/@nervure/chart@0.15"></script>
 ```
+
+### Avatars and emoji
+
+They install on their own, like every package of the family:
+
+```bash
+npm install @nervure/avatars     # or: yarn add, pnpm add, bun add
+npm install @nervure/emoji
+npm install @nervure/emoji-color # only to serve the color emoji yourself
+```
+
+```js
+import { avatar, partsFromSeed } from '@nervure/avatars';
+import { emoji, replaceEmoji } from '@nervure/emoji';
+
+document.body.append(avatar({ parts: partsFromSeed('ada@example.org'), size: 48, title: 'Ada' }));
+document.body.append(emoji('rocket', { style: 'flat', size: 24 }));
+replaceEmoji(document.querySelector('article')); // the emoji of a text become Fluent images
+```
+
+Or with no build step:
+
+```html
+<script src="https://unpkg.com/@nervure/avatars/cdn/nervure-avatars.min.js"></script>
+<script src="https://unpkg.com/@nervure/emoji/cdn/nervure-emoji.min.js"></script>
+<nv-avatar preset="sample-2" size="64"></nv-avatar> <nv-emoji name="party-popper"></nv-emoji>
+```
+
+Guides: [avatars](https://nervurejs.github.io/avatars/guide), [emoji](https://nervurejs.github.io/emoji/guide).
 
 ## Use
 

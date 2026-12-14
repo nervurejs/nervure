@@ -227,7 +227,7 @@
     "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js cdn/nervure.3d.min.js cdn/nervure.themes.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs",
     "umbrella": "node scripts/umbrella.mjs",
     "avatars": "npm --prefix packages/avatars run check",
-    "emoji": "npm --prefix packages/emoji run check"
+    "emoji": "npm --prefix packages/emoji run check && npm --prefix packages/emoji-color run check"
   },
   "peerDependencies": {
     "react": ">=18",
