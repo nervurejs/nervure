@@ -1,9 +1,10 @@
 import { parts } from './parts.ts';
 import { presets } from './presets.ts';
-import type { AvatarOptions, AvatarParts, PartDef, PresetPart, Slot } from './types.ts';
+import { avatarCss, injectStyles, partClass, play, reducedMotion } from './animate.ts';
+import type { AvatarOptions, AvatarParts, PartDef, PresetPart, Slot, Trigger } from './types.ts';
 
-export { parts, presets };
-export type { AvatarOptions, AvatarParts, PartDef, PresetPart, Slot };
+export { parts, presets, avatarCss, injectStyles, play, reducedMotion };
+export type { AvatarOptions, AvatarParts, PartDef, PresetPart, Slot, Trigger };
 
 /** The drawing order of the slots, from the back to the front. */
 export const slots: readonly Slot[] = [
@@ -84,11 +85,21 @@ function recolor(body: string, colors: Record<string, string> | undefined): stri
   });
 }
 
-function partMarkup(item: PresetPart, prefix: string, colors: Record<string, string> | undefined): string {
+function partMarkup(
+  item: PresetPart,
+  prefix: string,
+  colors: Record<string, string> | undefined,
+  rank: number | null,
+): string {
   const p = parts[item.part];
   const body = recolor(recolor(scope(p.body, `${prefix}${item.part}-`), item.colors), colors);
-  return `<svg x="${num(p.x + p.dx)}" y="${num(p.y + p.dy)}" width="${p.width}" height="${p.height}" viewBox="0 0 ${p.width} ${p.height}" overflow="visible">${body}</svg>`;
+  const svg = `<svg x="${num(p.x + p.dx)}" y="${num(p.y + p.dy)}" width="${p.width}" height="${p.height}" viewBox="0 0 ${p.width} ${p.height}" overflow="visible">${body}</svg>`;
+  // Animated, each part is in a group that moves (a nested <svg> takes no transform everywhere)
+  if (rank === null) return svg;
+  return `<g class="${partClass(p.slot)}"${rank ? ` style="--i:${rank}"` : ''}>${svg}</g>`;
 }
+
+const triggers: readonly Trigger[] = ['none', 'load', 'hover', 'click', 'loop'];
 
 /** The avatar as SVG markup. Works without a DOM (server, build). */
 export function avatarSvg(options: AvatarOptions = {}): string {
@@ -100,17 +111,30 @@ export function avatarSvg(options: AvatarOptions = {}): string {
     : ' aria-hidden="true"';
   const back = list.filter((p) => parts[p.part].slot === 'background');
   const body = list.filter((p) => parts[p.part].slot !== 'background');
+  const animate = options.animate ?? 'none';
+  if (!triggers.includes(animate))
+    throw new Error(`@nervure/avatars: no trigger "${animate}" (${triggers.join(', ')})`);
+  const live = animate !== 'none';
+  // The parts come in 70 ms apart, from the back to the front, then the avatar says hello
+  const motion = live
+    ? ` class="nva" data-animate="${animate}" style="--nva-w:${num(0.75 + Math.min(body.length, 12) * 0.07)}s"`
+    : '';
+  const css = live && options.css ? `<style>${avatarCss}</style>` : '';
+  const inner = body.map((n, i) => partMarkup(n, prefix, options.colors, live ? Math.min(i, 12) : null)).join('');
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${num(size)}" height="${num(size)}" viewBox="0 0 380 380" fill="none"${label}>` +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${num(size)}" height="${num(size)}" viewBox="0 0 380 380" fill="none"${motion}${label}>` +
+    css +
     `<defs><clipPath id="${prefix}clip"><circle cx="190" cy="190" r="190"/></clipPath></defs>` +
-    back.map((n) => partMarkup(n, prefix, options.colors)).join('') +
-    `<g clip-path="url(#${prefix}clip)">${body.map((n) => partMarkup(n, prefix, options.colors)).join('')}</g></svg>`
+    back.map((n) => partMarkup(n, prefix, options.colors, live ? 0 : null)).join('') +
+    `<g clip-path="url(#${prefix}clip)">${live ? `<g class="nva-b">${inner}</g>` : inner}</g></svg>`
   );
 }
 
-/** The avatar as an SVG element, ready to append. */
+/** The avatar as an SVG element, ready to append. Readers who ask for less motion get it still. */
 export function avatar(options: AvatarOptions = {}, doc: Document = document): SVGSVGElement {
-  const parsed = new DOMParser().parseFromString(avatarSvg(options), 'image/svg+xml');
+  const animate = reducedMotion() ? 'none' : (options.animate ?? 'none');
+  if (animate !== 'none') injectStyles(doc);
+  const parsed = new DOMParser().parseFromString(avatarSvg({ ...options, animate, css: false }), 'image/svg+xml');
   return doc.importNode(parsed.documentElement, true) as unknown as SVGSVGElement;
 }
 

@@ -57,6 +57,8 @@ The same files are in `svg/avatars/`. Each part is in `svg/parts/`.
 | `colors` | Colours to swap, as written in the drawing: `{ '#AC6651': '#F9C9B6' }`. |
 | `size` | Size in pixels. Default 380, the size of the drawing. |
 | `title` | Accessible name. Without it, the avatar is decorative (`aria-hidden`). |
+| `animate` | `load`: the parts come in one after the other, then the avatar says hello (it bounces, lifts its eyebrows, blinks). `hover`, `click`: it says hello. `loop`: it comes in, then breathes and blinks. Default `none`. Readers who ask for less motion get it still. |
+| `css` | With `avatarSvg()`: puts the stylesheet inside the SVG. Otherwise add `avatarCss` once to the page (`avatar()` and `<nv-avatar animate="hover">` do it). |
 
 ## Licence
 

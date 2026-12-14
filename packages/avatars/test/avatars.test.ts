@@ -1,7 +1,17 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { avatar, avatarSvg, parts, partsFromSeed, partsOf, presets, resolveParts, slots } from '../src/index.ts';
+import {
+  avatar,
+  avatarCss,
+  avatarSvg,
+  parts,
+  partsFromSeed,
+  partsOf,
+  presets,
+  resolveParts,
+  slots,
+} from '../src/index.ts';
 import '../src/element.ts';
 
 const dir = join(process.cwd(), 'svg/parts');
@@ -115,5 +125,47 @@ describe('originals', () => {
       expect(svg.match(/ d="[^"]+"/g)).toEqual(file.match(/ d="[^"]+"/g));
     }
     expect(() => originalSvg('nobody')).toThrow();
+  });
+});
+
+describe('animate', () => {
+  it('stays still and unchanged without animate', () => {
+    const svg = avatarSvg({ preset: 'sample-2' });
+    expect(svg).not.toContain('class="nva');
+    expect(svg).not.toContain('<g class="nva-p');
+  });
+
+  it('wraps every part in a moving group, in drawing order', () => {
+    for (const animate of ['load', 'hover', 'click', 'loop'] as const) {
+      const svg = avatarSvg({ preset: 'sample-1', animate });
+      const doc = parse(svg);
+      expect(doc.querySelector('parsererror')).toBeNull();
+      expect(doc.documentElement.getAttribute('data-animate')).toBe(animate);
+      expect(doc.querySelectorAll('.nva-p')).toHaveLength(resolveParts({ preset: 'sample-1' }).length);
+      expect(doc.querySelector('.nva-b .nva-eyes')).not.toBeNull();
+      expect(svg).not.toContain('NaN');
+    }
+  });
+
+  it('embeds the stylesheet only when asked', () => {
+    expect(avatarSvg({ animate: 'loop' })).not.toContain('<style>');
+    expect(avatarSvg({ animate: 'loop', css: true })).toContain(`<style>${avatarCss}</style>`);
+    expect(avatarSvg({ animate: 'loop', css: true, title: 'Ada' })).toMatch(/<title>Ada<\/title><style>/);
+  });
+
+  it('refuses an unknown trigger', () => {
+    expect(() => avatarSvg({ animate: 'wiggle' as never })).toThrow(/no trigger/);
+  });
+
+  it('adds the stylesheet once to the page, and the web component passes animate', () => {
+    avatar({ animate: 'hover' });
+    avatar({ animate: 'click' });
+    expect(document.querySelectorAll('#nv-avatars-style')).toHaveLength(1);
+    const el = document.createElement('nv-avatar');
+    el.setAttribute('animate', 'hover');
+    document.body.append(el);
+    expect(el.querySelector('svg')?.getAttribute('data-animate')).toBe('hover');
+    expect(el.classList.contains('nv-avatar-trigger')).toBe(true);
+    el.remove();
   });
 });

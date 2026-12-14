@@ -4,6 +4,13 @@ export type EmojiStyle = 'color' | 'flat' | 'high-contrast';
 /** Skin tones, for the emoji that have them. High contrast has none. */
 export type SkinTone = 'default' | 'light' | 'medium-light' | 'medium' | 'medium-dark' | 'dark';
 
+/** When the emoji moves: once on load, on hover, on each click, or over and over. */
+export type EmojiTrigger = 'none' | 'load' | 'hover' | 'click' | 'loop';
+
+/** How it moves. By default the one that suits it: a heart beats, a bell rings, a hand waves, a face bounces. */
+export type EmojiMotion =
+  'pop' | 'bounce' | 'beat' | 'ring' | 'wave' | 'shake' | 'pulse' | 'flicker' | 'float' | 'spin' | 'nudge' | 'tada';
+
 export interface Emoji {
   /** File name: `thumbs-up`. */
   slug: string;
@@ -23,4 +30,8 @@ export interface EmojiOptions {
   base?: string;
   /** Size in pixels. Default 32. */
   size?: number;
+  /** Animation. Default `none`. Readers who ask for less motion get the emoji still. */
+  animate?: EmojiTrigger;
+  /** The motion, instead of the one that suits the emoji. */
+  motion?: EmojiMotion;
 }

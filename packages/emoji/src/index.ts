@@ -1,7 +1,17 @@
 import { groupNames, rows, version } from './data.ts';
-import type { Emoji, EmojiOptions, EmojiStyle, SkinTone } from './types.ts';
+import { MOTIONS, emojiCss, injectStyles, motionOf, motions, play, reducedMotion } from './animate.ts';
+import type { Emoji, EmojiMotion, EmojiOptions, EmojiStyle, EmojiTrigger, SkinTone } from './types.ts';
 
-export type { Emoji, EmojiOptions, EmojiStyle, SkinTone };
+export type { Emoji, EmojiMotion, EmojiOptions, EmojiStyle, EmojiTrigger, SkinTone };
+export { emojiCss, injectStyles, motions, play, reducedMotion };
+
+/** The motion an emoji makes when it is animated, unless another is asked: `beat` for a heart. */
+export function emojiMotion(nameOrGlyph: string): EmojiMotion {
+  const e = getEmoji(nameOrGlyph);
+  return e ? motionOf(e) : 'pop';
+}
+
+const triggers: EmojiTrigger[] = ['none', 'load', 'hover', 'click', 'loop'];
 export { version };
 
 const toneNames: SkinTone[] = ['light', 'medium-light', 'medium', 'medium-dark', 'dark'];
@@ -92,6 +102,15 @@ export function emoji(nameOrGlyph: string, options: EmojiOptions = {}, doc: Docu
   const size = String(options.size ?? 32);
   img.width = Number(size);
   img.height = Number(size);
+  const animate = options.animate ?? 'none';
+  if (!triggers.includes(animate)) throw new Error(`@nervure/emoji: no trigger "${animate}" (${triggers.join(', ')})`);
+  if (options.motion && !(options.motion in MOTIONS))
+    throw new Error(`@nervure/emoji: no motion "${options.motion}" (${motions.join(', ')})`);
+  if (animate !== 'none' && !reducedMotion()) {
+    injectStyles(doc);
+    img.dataset.animate = animate;
+    img.dataset.motion = options.motion ?? (e ? motionOf(e) : 'pop');
+  }
   return img;
 }
 

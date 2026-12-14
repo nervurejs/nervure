@@ -1,7 +1,20 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emoji, emojiPath, emojiUrl, emojis, getEmoji, groups, replaceEmoji, search, version } from '../src/index.ts';
+import {
+  emoji,
+  emojiCss,
+  emojiMotion,
+  emojiPath,
+  emojiUrl,
+  emojis,
+  getEmoji,
+  groups,
+  motions,
+  replaceEmoji,
+  search,
+  version,
+} from '../src/index.ts';
 import '../src/element.ts';
 
 // The color files are in the package next door, @nervure/emoji-color
@@ -80,5 +93,48 @@ describe('DOM', () => {
     el.setAttribute('emoji-style', 'flat');
     document.body.append(el);
     expect(el.querySelector('img')!.getAttribute('src')).toContain('svg/flat/pizza.svg');
+  });
+});
+
+describe('animate', () => {
+  it('gives each emoji the motion that suits it', () => {
+    expect(emojiMotion('red-heart')).toBe('beat');
+    expect(emojiMotion('🔔')).toBe('ring');
+    expect(emojiMotion('waving-hand')).toBe('wave');
+    expect(emojiMotion('fire')).toBe('flicker');
+    expect(emojiMotion('rocket')).toBe('float');
+    expect(emojiMotion('grinning-face')).toBe('bounce');
+    expect(emojiMotion('party-popper')).toBe('tada');
+    for (const e of emojis) expect(motions, e.slug).toContain(emojiMotion(e.slug));
+  });
+
+  it('has a rule for every motion, and loops that rest without moving the emoji', () => {
+    for (const m of motions) expect(emojiCss).toContain(`[data-motion=${m}]`);
+    expect(emojiCss).toContain('@keyframes nve-float-l{0%,60%{');
+    expect(emojiCss).toContain('translate(4%,-10%)');
+  });
+
+  it('marks the image only when animated, and adds the stylesheet once', () => {
+    expect(emoji('fire').dataset.animate).toBeUndefined();
+    const img = emoji('fire', { animate: 'hover' });
+    expect(img.dataset.animate).toBe('hover');
+    expect(img.dataset.motion).toBe('flicker');
+    expect(emoji('fire', { animate: 'loop', motion: 'spin' }).dataset.motion).toBe('spin');
+    expect(document.querySelectorAll('#nv-emoji-style')).toHaveLength(1);
+    expect(() => emoji('fire', { animate: 'wiggle' as never })).toThrow(/no trigger/);
+    expect(() => emoji('fire', { animate: 'load', motion: 'wiggle' as never })).toThrow(/no motion/);
+  });
+
+  it('animates replaced emoji and the web component', () => {
+    const div = document.createElement('div');
+    div.textContent = 'Bravo 🎉';
+    replaceEmoji(div, { animate: 'load' });
+    expect(div.querySelector('img')?.dataset.motion).toBe('tada');
+    const el = document.createElement('nv-emoji');
+    el.setAttribute('name', 'bell');
+    el.setAttribute('animate', 'click');
+    document.body.append(el);
+    expect(el.querySelector('img')?.dataset.motion).toBe('ring');
+    el.remove();
   });
 });

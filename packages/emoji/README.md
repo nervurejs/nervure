@@ -50,6 +50,8 @@ Full guide, with React, Vue, the CDN and the server: https://nervurejs.github.io
 | `tone` | `default`, `light`, `medium-light`, `medium`, `medium-dark`, `dark`. A glyph with a skin tone (`👍🏽`) gives its tone. High contrast has no tones. |
 | `base` | Where the package is served, if not from jsDelivr: `'/vendor/@nervure/emoji'`. |
 | `size` | Size of the image, in pixels. Default 32. |
+| `animate` | `load`, `hover`, `click`, `loop`. Default `none`. Readers who ask for less motion get the emoji still. |
+| `motion` | `pop`, `bounce`, `beat`, `ring`, `wave`, `shake`, `pulse`, `flicker`, `float`, `spin`, `nudge`, `tada`. By default the one that suits the emoji (`emojiMotion('red-heart')` is `beat`). |
 
 ## Files
 
