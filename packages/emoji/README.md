@@ -24,6 +24,9 @@ replaceEmoji(document.querySelector('article')); // the emoji of a text become F
 
 On the server: `import { emojiSvg } from '@nervure/emoji/node'` gives the SVG markup, read from the package.
 
+
+Full guide, with React, Vue, the CDN and the server: https://nervurejs.github.io/emoji/guide. Live examples: https://nervurejs.github.io/emoji/.
+
 ## Options
 
 | Option | Meaning |

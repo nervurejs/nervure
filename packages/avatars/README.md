@@ -19,6 +19,9 @@ document.body.append(avatar({ parts: partsFromSeed('ada@example.org'), size: 48 
 <nv-avatar preset="sample-3" hair="hair-full" glasses="none" size="96" title="Grace"></nv-avatar>
 ```
 
+
+Full guide, with React, Vue, the CDN and the server: https://nervurejs.github.io/avatars/guide. Live examples: https://nervurejs.github.io/avatars/.
+
 ## The drawings of the file, exactly
 
 `originalSvg()` gives the 7 avatars of the Figma file as Figma exports them. Only their size, their accessible name and their ids change:
