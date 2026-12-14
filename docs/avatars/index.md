@@ -14,6 +14,8 @@ description: "SVG avatars made of 46 vector parts from « Avatar Illustration Sy
 npm install @nervure/avatars
 ```
 
+**[Open the avatar maker](/avatars/maker)**: part by part, from a name or at random, with the code of your avatar.
+
 <ClientOnly><AvatarsDemo /></ClientOnly>
 
 Read the [guide](/avatars/guide) for the options, the web component, React, Vue, the server and the licence.
