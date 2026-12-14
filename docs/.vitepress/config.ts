@@ -114,7 +114,7 @@ export default defineConfig({
         { text: 'Date and time picker', items: [{ text: 'Examples', link: '/datetime/' }, { text: 'Guide', link: '/datetime/guide' }, { text: 'Compared with other pickers', link: '/datetime/compare' }] },
         { text: 'By use', items: dateUses.map((u) => ({ text: u.menu, link: `/datetime/${u.slug}` })) },
       ],
-      '/avatars/': [{ text: 'Avatars', items: [{ text: 'Examples', link: '/avatars/' }, { text: 'Guide', link: '/avatars/guide' }] }],
+      '/avatars/': [{ text: 'Avatars', items: [{ text: 'Examples', link: '/avatars/' }, { text: 'Avatar maker', link: '/avatars/maker' }, { text: 'Guide', link: '/avatars/guide' }] }],
       '/emoji/': [{ text: 'Emoji', items: [{ text: 'Every emoji', link: '/emoji/' }, { text: 'Guide', link: '/emoji/guide' }] }],
       '/icons/': [
         { text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }, { text: 'Compared with other sets', link: '/icons/compare/' }] },
