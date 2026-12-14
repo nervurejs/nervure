@@ -10,3 +10,11 @@ packages/*/vendor
 packages/*/assets/node_modules
 # Composer writes its files with four spaces.
 packages/*/composer.json
+# Exported from Figma, and the files generated from them
+packages/avatars/svg
+packages/avatars/src/parts.ts
+packages/avatars/src/presets.ts
+packages/avatars/src/frames.ts
+packages/emoji/svg
+packages/emoji/src/data.ts
+packages/emoji-color/svg

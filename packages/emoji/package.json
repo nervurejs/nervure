@@ -1,0 +1,77 @@
+{
+  "name": "@nervure/emoji",
+  "version": "0.1.0",
+  "description": "Fluent Emoji in the nervure family: the 1,595 emoji of Microsoft in their three vector styles (color, flat, high contrast) with skin tones, as the original SVG files (color in @nervure/emoji-color). Search, glyph lookup, <img>, web component and Twemoji-like text replacement. No dependency.",
+  "keywords": [
+    "emoji",
+    "fluent-emoji",
+    "fluentui-emoji",
+    "svg",
+    "twemoji",
+    "web-components",
+    "nervure"
+  ],
+  "license": "MIT",
+  "author": "Ali Ben Macha <contact@benmacha.tn>",
+  "homepage": "https://nervurejs.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nervurejs/nervure.git",
+    "directory": "packages/emoji"
+  },
+  "bugs": "https://github.com/nervurejs/nervure/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./cdn/*"
+  ],
+  "files": [
+    "dist",
+    "cdn",
+    "svg",
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE-FLUENT",
+    "SOURCE.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./cdn/nervure-emoji.min.js",
+  "jsdelivr": "./cdn/nervure-emoji.min.js",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "rm -rf dist cdn && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "test": "vitest run",
+    "types": "tsc -p tsconfig.json",
+    "check": "npm run types && npm run build && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@nervure/emoji-color": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@nervure/emoji-color": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

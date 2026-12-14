@@ -1,0 +1,29 @@
+# Publishes @nervure/emoji-color (packages/emoji-color) when a tag `emoji-color-v1.2.3` is pushed.
+name: Release emoji-color
+on:
+  push: { tags: ['emoji-color-v*'] }
+permissions: { contents: write, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: packages/emoji-color } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      # The package holds files only: the check counts them against @nervure/emoji
+      - run: npm ci
+        working-directory: .
+      - run: npm run check
+      - name: The tag matches package.json
+        run: test "emoji-color-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: GitHub release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#emoji-color-v} " 'index($0, v) == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > notes.md
+          npm pack
+          gh release create "$GITHUB_REF_NAME" nervure-emoji-color-*.tgz --title "@nervure/emoji-color ${GITHUB_REF_NAME#emoji-color-v}" --notes-file notes.md --latest=false
+      # No token: npm trusts this workflow (npmjs.com, package settings of @nervure/emoji-color, Trusted publisher).
+      - name: npm
+        if: vars.NPM_PUBLISH == 'true'
+        run: npm publish --provenance --access public

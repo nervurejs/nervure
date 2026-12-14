@@ -34,6 +34,18 @@ const members: Member[] = [
     icons: ['bell', 'heart', 'refresh', 'download', 'wind', 'battery'],
   },
   {
+    name: '@nervure/avatars',
+    what: 'Avatars drawn from 46 vector parts (« Avatar Illustration System » by Micah Lanier, CC BY 4.0): pick each part, or one per name. SVG, DOM and web component.',
+    install: 'npm install @nervure/avatars',
+    links: [['Examples', '/avatars/'], ['Guide', '/avatars/guide'], ['npm', 'https://www.npmjs.com/package/@nervure/avatars']],
+  },
+  {
+    name: '@nervure/emoji',
+    what: 'The 1,595 Fluent Emoji of Microsoft in color, flat and high contrast, with skin tones, as their original SVG files. Search, web component, Twemoji-like replacement.',
+    install: 'npm install @nervure/emoji',
+    links: [['Every emoji', '/emoji/'], ['Guide', '/emoji/guide'], ['npm', 'https://www.npmjs.com/package/@nervure/emoji']],
+  },
+  {
     name: 'nervure/symfony',
     what: 'A Symfony UX bundle: Twig component and function, Stimulus, Turbo, Live Components, chart builder in PHP.',
     install: 'composer require nervure/symfony',

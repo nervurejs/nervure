@@ -1,0 +1,67 @@
+{
+  "name": "@nervure/avatars",
+  "version": "0.1.0",
+  "description": "Avatars from the nervure family, built from the 46 vector parts of the \"Avatar Illustration System\" by Micah Lanier (CC BY 4.0), kept as they were drawn. SVG markup, DOM element and web component. No dependency.",
+  "keywords": [
+    "avatar",
+    "avatars",
+    "illustration",
+    "svg",
+    "profile-picture",
+    "web-components",
+    "nervure"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "author": "Ali Ben Macha <contact@benmacha.tn>",
+  "homepage": "https://nervurejs.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nervurejs/nervure.git",
+    "directory": "packages/avatars"
+  },
+  "bugs": "https://github.com/nervurejs/nervure/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./cdn/*"
+  ],
+  "files": [
+    "dist",
+    "cdn",
+    "svg",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./originals": {
+      "types": "./dist/originals.d.ts",
+      "default": "./dist/originals.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./cdn/nervure-avatars.min.js",
+  "jsdelivr": "./cdn/nervure-avatars.min.js",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "rm -rf dist cdn && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "test": "vitest run",
+    "types": "tsc -p tsconfig.json",
+    "check": "npm run types && npm run build && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

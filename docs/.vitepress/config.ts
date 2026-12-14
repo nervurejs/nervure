@@ -1,3 +1,5 @@
+import { cpSync, createReadStream, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { groups } from './data/catalog';
@@ -9,6 +11,10 @@ const description = 'Open source SVG charts, maps, diagrams and dashboards for R
 const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
 const datetime = (file: string) => fileURLToPath(new URL(`../../packages/datetime/src/${file}`, import.meta.url));
+const avatars = (file: string) => fileURLToPath(new URL(`../../packages/avatars/src/${file}`, import.meta.url));
+const emoji = (file: string) => fileURLToPath(new URL(`../../packages/emoji/src/${file}`, import.meta.url));
+/** The SVG files of Fluent Emoji, served by the site at /emoji-files/svg/ (not from npm: the site shows the branch). */
+const emojiFiles = [fileURLToPath(new URL('../../packages/emoji/svg', import.meta.url)), fileURLToPath(new URL('../../packages/emoji-color/svg', import.meta.url))];
 const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
 /** Sections with an image of their own when shared: docs/public/og/<section>.png. */
 const ogSections = ['maps', 'icons', 'datetime', 'dashboards', 'guide', 'compare', 'ai'];
@@ -35,8 +41,26 @@ export default defineConfig({
         { find: /^@nervure\/icons\/vue$/, replacement: icons('vue.ts') },
         { find: /^@nervure\/datetime$/, replacement: datetime('index.ts') },
         { find: /^@nervure\/datetime\/vue$/, replacement: datetime('vue.ts') },
+        { find: /^@nervure\/avatars$/, replacement: avatars('index.ts') },
+        { find: /^@nervure\/avatars\/originals$/, replacement: avatars('originals.ts') },
+        { find: /^@nervure\/emoji$/, replacement: emoji('index.ts') },
       ],
     },
+    plugins: [
+      {
+        // In development, the emoji files are read from the package
+        name: 'nervure-emoji-files',
+        configureServer(server) {
+          server.middlewares.use('/emoji-files/svg/', (req, res, next) => {
+            const path = decodeURIComponent((req.url ?? '').split('?')[0]!);
+            const file = emojiFiles.map((root) => join(root, path)).find((f, i) => f.startsWith(emojiFiles[i]!) && existsSync(f));
+            if (!file) return next();
+            res.setHeader('Content-Type', 'image/svg+xml');
+            createReadStream(file).pipe(res);
+          });
+        },
+      },
+    ],
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -49,11 +73,15 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'author', content: 'Ali Ben Macha' }],
   ],
+  // In the built site, the emoji files (of @nervure/emoji and @nervure/emoji-color) are copied next to the pages
+  buildEnd(site) {
+    for (const root of emojiFiles) cpSync(root, join(site.outDir, 'emoji-files/svg'), { recursive: true });
+  },
   transformPageData(page) {
     const p = page.params;
     if (p?.title) { page.title = page.relativePath.startsWith('maps/') ? `${p.title} in SVG` : p.title; page.description = p.description; }
     const path = clean(page.relativePath);
-    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure ${path.startsWith('icons/') ? 'icons' : path.startsWith('datetime/') ? 'date picker' : 'charts'}`;
+    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure ${path.startsWith('icons/') ? 'icons' : path.startsWith('datetime/') ? 'date picker' : path.startsWith('avatars/') ? 'avatars' : path.startsWith('emoji/') ? 'emoji' : 'charts'}`;
     // The image of a chart is its own; the other sections have one each (scripts/og.mjs draws them)
     const section = path.split('/')[0];
     const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : ogSections.includes(section) ? section : 'nervure'}.png`;
@@ -70,7 +98,7 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
     search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
-    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Icons', link: '/icons/' }, { text: 'Dates', link: '/datetime/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Icons', link: '/icons/' }, { text: 'Dates', link: '/datetime/' }, { text: 'Avatars', link: '/avatars/' }, { text: 'Emoji', link: '/emoji/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
       // the version of package.json, so the bar follows each release
       {
         text: `v${pkg.version}`,
@@ -86,6 +114,8 @@ export default defineConfig({
         { text: 'Date and time picker', items: [{ text: 'Examples', link: '/datetime/' }, { text: 'Guide', link: '/datetime/guide' }, { text: 'Compared with other pickers', link: '/datetime/compare' }] },
         { text: 'By use', items: dateUses.map((u) => ({ text: u.menu, link: `/datetime/${u.slug}` })) },
       ],
+      '/avatars/': [{ text: 'Avatars', items: [{ text: 'Examples', link: '/avatars/' }, { text: 'Guide', link: '/avatars/guide' }] }],
+      '/emoji/': [{ text: 'Emoji', items: [{ text: 'Every emoji', link: '/emoji/' }, { text: 'Guide', link: '/emoji/guide' }] }],
       '/icons/': [
         { text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }, { text: 'Compared with other sets', link: '/icons/compare/' }] },
         ...iconFamilies.map((f) => ({ text: f.name, collapsed: true, items: Object.values(iconSet).filter((i) => i.category === f.id).map((i) => ({ text: i.name, link: `/icons/${i.name}` })) })),
