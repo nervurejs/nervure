@@ -1,3 +1,6 @@
+/** When the avatar moves: once on load, on hover, on each click, or always (it breathes and blinks). */
+export type Trigger = 'none' | 'load' | 'hover' | 'click' | 'loop';
+
 /** A slot of the avatar. Parts of one slot replace each other. */
 export type Slot =
   | 'background'
@@ -50,4 +53,11 @@ export interface AvatarOptions {
   colors?: Record<string, string>;
   /** Accessible name. Without it the avatar is decorative (`aria-hidden`). */
   title?: string;
+  /**
+   * Animation. `load`: the parts come in one after the other, then the avatar says hello (it bounces, lifts its
+   * eyebrows, blinks). `hover` and `click`: it says hello. `loop`: it comes in, then breathes and blinks. Default `none`.
+   */
+  animate?: Trigger;
+  /** With `avatarSvg()`: puts the animation stylesheet inside the SVG, for a file or an `<img>`. */
+  css?: boolean;
 }
