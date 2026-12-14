@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { emoji, emojiPath, emojiUrl, emojis, getEmoji, groups, replaceEmoji, search, version } from '../src/index.ts';
 import '../src/element.ts';
 
-const file = (p: string) => existsSync(join(process.cwd(), p));
+// The color files are in the package next door, @nervure/emoji-color
+const file = (p: string) => existsSync(join(process.cwd(), p.startsWith('svg/color/') ? '../emoji-color' : '.', p));
 
 describe('data', () => {
   it('has the 1,595 emoji of Fluent and their 9 groups', () => {
@@ -44,7 +45,10 @@ describe('lookup', () => {
   it('gives paths and URLs', () => {
     expect(emojiPath('👍🏽', { style: 'flat' })).toBe('svg/flat/thumbs-up-medium.svg');
     expect(emojiPath('thumbs-up', { style: 'high-contrast', tone: 'dark' })).toBe('svg/high-contrast/thumbs-up.svg');
-    expect(emojiUrl('pizza')).toBe(`https://cdn.jsdelivr.net/npm/@nervure/emoji@${version}/svg/color/pizza.svg`);
+    expect(emojiUrl('pizza')).toBe(`https://cdn.jsdelivr.net/npm/@nervure/emoji-color@${version}/svg/color/pizza.svg`);
+    expect(emojiUrl('pizza', { style: 'flat' })).toBe(
+      `https://cdn.jsdelivr.net/npm/@nervure/emoji@${version}/svg/flat/pizza.svg`,
+    );
     expect(emojiUrl('pizza', { base: '/vendor/emoji', style: 'flat' })).toBe('/vendor/emoji/svg/flat/pizza.svg');
     expect(() => emojiPath('nothing')).toThrow();
   });

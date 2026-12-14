@@ -17,3 +17,4 @@ packages/avatars/src/presets.ts
 packages/avatars/src/frames.ts
 packages/emoji/svg
 packages/emoji/src/data.ts
+packages/emoji-color/svg

@@ -1,0 +1,38 @@
+{
+  "name": "@nervure/emoji-color",
+  "version": "0.1.0",
+  "description": "The color style of Fluent Emoji for @nervure/emoji: 3,145 original SVG files of Microsoft (1,595 emoji and their skin tones). Files only, no code.",
+  "keywords": [
+    "emoji",
+    "fluent-emoji",
+    "fluentui-emoji",
+    "svg",
+    "nervure"
+  ],
+  "license": "MIT",
+  "author": "Ali Ben Macha <contact@benmacha.tn>",
+  "homepage": "https://nervurejs.github.io/emoji/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nervurejs/nervure.git",
+    "directory": "packages/emoji-color"
+  },
+  "bugs": "https://github.com/nervurejs/nervure/issues",
+  "files": [
+    "svg",
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE-FLUENT"
+  ],
+  "exports": {
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

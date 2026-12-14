@@ -22,6 +22,12 @@ Or, with no build step:
 </script>
 ```
 
+The color files are in a second package, `@nervure/emoji-color` (132 MB). From a CDN, you need nothing more. To serve the files yourself or to read them on the server, install both:
+
+```sh
+npm install @nervure/emoji @nervure/emoji-color
+```
+
 ## Show an emoji
 
 ```js
@@ -40,7 +46,7 @@ An emoji is named by its name (`thumbs-up`, `red-heart`, `party-popper`) or by i
 | `style` | `color` (default), `flat`, `high-contrast`. 3D exists only as PNG and is not in the package. |
 | `tone` | `default`, `light`, `medium-light`, `medium`, `medium-dark`, `dark`, for the 310 emoji that have skin tones. High contrast has no tones. |
 | `size` | Size of the image in pixels. Default 32. |
-| `base` | Where the files of the package are served. Default: jsDelivr, at the version of the package. See [your own copy](#your-own-copy-of-the-files). |
+| `base` | Where the files are served. Default: jsDelivr, at the version of the package, from `@nervure/emoji-color` for the color style. See [your own copy](#your-own-copy-of-the-files). |
 
 ## Find an emoji
 
@@ -104,14 +110,16 @@ In Vue, tell the compiler that `nv-` tags are custom elements: `compilerOptions:
 import { emojiSvg } from '@nervure/emoji/node';
 
 const markup = emojiSvg('rocket', { style: 'flat' }); // the SVG text, read from the package
+emojiSvg('rocket'); // the color style: needs @nervure/emoji-color
 ```
 
 ## Your own copy of the files
 
-By default the images come from jsDelivr. To serve them yourself, copy the `svg/` folder of the package to your site, then give its address with `base`:
+By default the images come from jsDelivr. To serve them yourself, copy the `svg/` folders of the two packages into one folder of your site, then give its address with `base`:
 
 ```sh
-cp -r node_modules/@nervure/emoji/svg public/vendor/emoji/svg
+cp -r node_modules/@nervure/emoji/svg/. public/vendor/emoji/svg/
+cp -r node_modules/@nervure/emoji-color/svg/. public/vendor/emoji/svg/
 ```
 
 ```js

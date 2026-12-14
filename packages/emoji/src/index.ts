@@ -59,7 +59,7 @@ export function search(query: string, limit = 50): Emoji[] {
     .map(([, e]) => e);
 }
 
-/** Path of the SVG file, inside the package: `svg/flat/thumbs-up-medium.svg`. */
+/** Path of the SVG file: `svg/flat/thumbs-up-medium.svg` (the color files are in `@nervure/emoji-color`, at the same path). */
 export function emojiPath(nameOrGlyph: string, options: EmojiOptions = {}): string {
   const e = getEmoji(nameOrGlyph);
   if (!e) throw new Error(`@nervure/emoji: no emoji "${nameOrGlyph}"`);
@@ -71,9 +71,11 @@ export function emojiPath(nameOrGlyph: string, options: EmojiOptions = {}): stri
   return `svg/${style}/${e.slug}${suffix}.svg`;
 }
 
-/** URL of the SVG file. */
+/** URL of the SVG file. Without `base`: jsDelivr, from `@nervure/emoji-color` for the color style, from this package for the others. */
 export function emojiUrl(nameOrGlyph: string, options: EmojiOptions = {}): string {
-  const base = options.base ?? `https://cdn.jsdelivr.net/npm/@nervure/emoji@${version}/`;
+  // The color files are in @nervure/emoji-color (same version), the others in this package
+  const pkg = (options.style ?? 'color') === 'color' ? '@nervure/emoji-color' : '@nervure/emoji';
+  const base = options.base ?? `https://cdn.jsdelivr.net/npm/${pkg}@${version}/`;
   return base.replace(/\/?$/, '/') + emojiPath(nameOrGlyph, options);
 }
 

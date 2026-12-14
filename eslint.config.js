@@ -25,6 +25,7 @@ export default tseslint.config(
       'packages/avatars/{dist,cdn,scripts,svg}',
       'packages/avatars/src/{parts,presets,frames}.ts',
       'packages/emoji/{dist,cdn,scripts,svg}',
+      'packages/emoji-color',
       'packages/emoji/src/data.ts',
     ],
   },
