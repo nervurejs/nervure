@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## Unreleased
+
+### Added
+- `@nervure/avatars` 0.1.0, a new package of the family: the 46 parts and the 7 avatars of « Avatar Illustration System » by Micah Lanier (CC BY 4.0), exported from the Figma file without change. See `packages/avatars`.
+
 ## 0.15.1 - 2026-12-04
 
 ### Changed
