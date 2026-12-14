@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## Unreleased
+
+### Added
+- `@nervure/avatars` 0.1.0, a new package of the family: the 46 parts and the 7 avatars of « Avatar Illustration System » by Micah Lanier (CC BY 4.0), exported from the Figma file without change. See `packages/avatars`.
+- `@nervure/emoji` 0.1.0, a new package of the family: the 1,595 Fluent Emoji of Microsoft (MIT) in color, flat and high contrast, with skin tones, copied byte for byte from microsoft/fluentui-emoji. See `packages/emoji`.
+
 ## 0.15.1 - 2026-12-04
 
 ### Changed

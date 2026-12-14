@@ -1,0 +1,587 @@
+{
+ "layouts": {
+  "example": [
+   {
+    "part": "background",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "base-1",
+    "x": 90.0,
+    "y": 43.0,
+    "scale": 200.0
+   },
+   {
+    "part": "mouth-laughing",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 64.0
+   },
+   {
+    "part": "eyebrows-up",
+    "x": 120.0,
+    "y": 122.0,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-mr-t",
+    "x": 59.0,
+    "y": 31.0,
+    "scale": 240.0
+   },
+   {
+    "part": "eyes-smiling",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 96.0
+   },
+   {
+    "part": "nose-round",
+    "x": 186.37,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-attached",
+    "x": 94.0,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-collared",
+    "x": 63.0,
+    "y": 292.0,
+    "scale": 258.0
+   }
+  ],
+  "sample-2": [
+   {
+    "part": "background-3",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "neck-2",
+    "x": 120.0,
+    "y": 255.001,
+    "scale": 124.0
+   },
+   {
+    "part": "base-1",
+    "x": 89.999,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "mouth-smile",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "eyebrows-up",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-danny-phantom",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "eyes-round",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "nose-pointed",
+    "x": 186.372,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-detached",
+    "x": 94.001,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-crew",
+    "x": 63.0,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ],
+  "sample-6": [
+   {
+    "part": "background-3",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "base-1",
+    "x": 89.999,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "mouth-surprised",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "eyes-eyeshadow",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "eyebrows-eyelashes-up",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-pixie",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "nose-curve",
+    "x": 186.372,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-detached",
+    "x": 94.001,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "ear-ring-stud",
+    "x": 89.999,
+    "y": 214.001,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-collared",
+    "x": 63.0,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ],
+  "sample-1": [
+   {
+    "part": "background",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "base-1",
+    "x": 89.999,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "mouth-laughing",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "eyebrows-up",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-mr-t",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "eyes-smiling",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "nose-round",
+    "x": 186.372,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-attached",
+    "x": 94.001,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-collared",
+    "x": 63.0,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ],
+  "sample-5": [
+   {
+    "part": "background-2",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "neck-2",
+    "x": 120.0,
+    "y": 255.001,
+    "scale": 124.0
+   },
+   {
+    "part": "head-3",
+    "x": 89.999,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "neck-1",
+    "x": 120.0,
+    "y": 255.001,
+    "scale": 124.0
+   },
+   {
+    "part": "mouth-smirk",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "eyebrows-up",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-turban",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "eyes-round",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "glasses-round",
+    "x": 111.999,
+    "y": 130.999,
+    "scale": 150.501
+   },
+   {
+    "part": "nose-curve",
+    "x": 186.372,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-attached",
+    "x": 94.001,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-crew",
+    "x": 63.0,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ],
+  "sample-3": [
+   {
+    "part": "background-2",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "neck-2",
+    "x": 120.0,
+    "y": 255.001,
+    "scale": 124.0
+   },
+   {
+    "part": "base-1",
+    "x": 89.996,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "mouth-pucker",
+    "x": 179.998,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "hair-doug-funny",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "eyebrows-eyelashes-up",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "eyes-smiling",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "nose-curve",
+    "x": 186.369,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-attached",
+    "x": 93.998,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "ear-ring-hoop",
+    "x": 96.998,
+    "y": 209.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-open",
+    "x": 62.998,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ],
+  "sample-4": [
+   {
+    "part": "background-2",
+    "x": 0.0,
+    "y": 0.0,
+    "scale": 380.0
+   },
+   {
+    "part": "base-1",
+    "x": 89.999,
+    "y": 43.001,
+    "scale": 200.0
+   },
+   {
+    "part": "facial-hair-scruff",
+    "x": 124.0,
+    "y": 145.301,
+    "scale": 163.722
+   },
+   {
+    "part": "mouth-nervous",
+    "x": 180.0,
+    "y": 203.0,
+    "scale": 63.999
+   },
+   {
+    "part": "eyebrows-down",
+    "x": 120.0,
+    "y": 122.001,
+    "scale": 149.0
+   },
+   {
+    "part": "hair-doug-funny",
+    "x": 59.001,
+    "y": 31.001,
+    "scale": 240.001
+   },
+   {
+    "part": "eyes-3",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "eyes-eyes",
+    "x": 152.0,
+    "y": 139.0,
+    "scale": 95.999
+   },
+   {
+    "part": "glasses-square",
+    "x": 111.0,
+    "y": 130.999,
+    "scale": 150.501
+   },
+   {
+    "part": "nose-pointed",
+    "x": 186.372,
+    "y": 168.42,
+    "scale": 32.0
+   },
+   {
+    "part": "ear-attached",
+    "x": 94.001,
+    "y": 174.0,
+    "scale": 48.0
+   },
+   {
+    "part": "shirt-crew",
+    "x": 63.0,
+    "y": 291.999,
+    "scale": 257.999
+   }
+  ]
+ },
+ "swatches": [
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 96",
+   "fills": [
+    "#f9c9b6"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 99",
+   "fills": [
+    "#6bd9e9"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 105",
+   "fills": [
+    "#9287ff"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 106",
+   "fills": [
+    "#e0ddff"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 104",
+   "fills": [
+    "#d2eff3"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 97",
+   "fills": [
+    "#ac6651"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 100",
+   "fills": [
+    "#fc909f"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 103",
+   "fills": [
+    "#ffedef"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 98",
+   "fills": [
+    "#77311d"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 101",
+   "fills": [
+    "#f4d150"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 107",
+   "fills": [
+    "#ffeba4"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 102",
+   "fills": [
+    "#000000"
+   ],
+   "kids": []
+  },
+  {
+   "type": "ELLIPSE",
+   "name": "Ellipse 108",
+   "fills": [
+    "#ffffff"
+   ],
+   "kids": []
+  },
+  {
+   "type": "VECTOR",
+   "name": "Vector 36",
+   "fills": [
+    "#9287ff"
+   ],
+   "kids": []
+  },
+  {
+   "type": "VECTOR",
+   "name": "Vector 69",
+   "fills": [
+    "#ffffff"
+   ],
+   "kids": []
+  },
+  {
+   "type": "GROUP",
+   "name": "Group 182",
+   "fills": [],
+   "kids": [
+    "Subtract:#ffffff",
+    "Vector 70:"
+   ]
+  }
+ ]
+}

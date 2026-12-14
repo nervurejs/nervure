@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  // packages/icons and packages/datetime are TypeScript too: they follow the same rules.
+  // packages/icons, packages/datetime and packages/avatars are TypeScript too: they follow the same rules.
   {
     ignores: [
       'dist',
@@ -13,10 +13,21 @@ export default tseslint.config(
       'packages/*',
       '!packages/icons',
       '!packages/datetime',
+      '!packages/avatars',
+      '!packages/emoji',
       '**/*.config.*',
     ],
   },
-  { ignores: ['packages/icons/{dist,cdn,scripts,svg}', 'packages/datetime/{dist,cdn,scripts}'] },
+  {
+    ignores: [
+      'packages/icons/{dist,cdn,scripts,svg}',
+      'packages/datetime/{dist,cdn,scripts}',
+      'packages/avatars/{dist,cdn,scripts,svg}',
+      'packages/avatars/src/{parts,presets,frames}.ts',
+      'packages/emoji/{dist,cdn,scripts,svg}',
+      'packages/emoji/src/data.ts',
+    ],
+  },
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {
