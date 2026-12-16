@@ -1,18 +1,8 @@
 {
   "views": {
-    "count": 136,
-    "uniques": 34,
+    "count": 89,
+    "uniques": 32,
     "views": [
-      {
-        "timestamp": "2026-11-30T00:00:00Z",
-        "count": 0,
-        "uniques": 0
-      },
-      {
-        "timestamp": "2026-12-01T00:00:00Z",
-        "count": 62,
-        "uniques": 3
-      },
       {
         "timestamp": "2026-12-02T00:00:00Z",
         "count": 17,
@@ -72,23 +62,23 @@
         "timestamp": "2026-12-13T00:00:00Z",
         "count": 1,
         "uniques": 1
+      },
+      {
+        "timestamp": "2026-12-14T00:00:00Z",
+        "count": 15,
+        "uniques": 5
+      },
+      {
+        "timestamp": "2026-12-15T00:00:00Z",
+        "count": 0,
+        "uniques": 0
       }
     ]
   },
   "clones": {
-    "count": 3855,
+    "count": 3570,
     "uniques": 565,
     "clones": [
-      {
-        "timestamp": "2026-11-30T00:00:00Z",
-        "count": 0,
-        "uniques": 0
-      },
-      {
-        "timestamp": "2026-12-01T00:00:00Z",
-        "count": 448,
-        "uniques": 80
-      },
       {
         "timestamp": "2026-12-02T00:00:00Z",
         "count": 1157,
@@ -148,6 +138,16 @@
         "timestamp": "2026-12-13T00:00:00Z",
         "count": 18,
         "uniques": 12
+      },
+      {
+        "timestamp": "2026-12-14T00:00:00Z",
+        "count": 141,
+        "uniques": 34
+      },
+      {
+        "timestamp": "2026-12-15T00:00:00Z",
+        "count": 22,
+        "uniques": 10
       }
     ]
   },
@@ -159,27 +159,22 @@
     },
     {
       "referrer": "github.com",
-      "count": 5,
-      "uniques": 2
-    },
-    {
-      "referrer": "nervure.benmacha.tn",
-      "count": 2,
-      "uniques": 2
+      "count": 4,
+      "uniques": 3
     }
   ],
   "paths": [
     {
-      "path": "/BenMacha/nervure",
-      "title": "Overview",
-      "count": 30,
-      "uniques": 8
-    },
-    {
       "path": "/nervurejs/nervure",
       "title": "Overview",
-      "count": 8,
+      "count": 12,
       "uniques": 3
+    },
+    {
+      "path": "/BenMacha/nervure",
+      "title": "Overview",
+      "count": 9,
+      "uniques": 6
     },
     {
       "path": "/nervurejs/nervure/pull/71",
@@ -212,21 +207,21 @@
       "uniques": 3
     },
     {
-      "path": "/BenMacha/nervure/tree/dev",
-      "title": "/tree/dev",
-      "count": 3,
-      "uniques": 2
-    },
-    {
-      "path": "/BenMacha/nervure/branches",
-      "title": "/branches",
-      "count": 3,
+      "path": "/nervurejs/nervure/edit/dev/docs/guide/custom.md",
+      "title": "/edit/dev/docs/guide/custom.md",
+      "count": 2,
       "uniques": 1
     },
     {
-      "path": "/BenMacha/nervure/tree/feat/mcp",
-      "title": "/tree/feat/mcp",
-      "count": 3,
+      "path": "/nervurejs/nervure/pull/80",
+      "title": "/pull/80",
+      "count": 2,
+      "uniques": 1
+    },
+    {
+      "path": "/nervurejs/nervure/tree/feat/icons-pages",
+      "title": "/tree/feat/icons-pages",
+      "count": 2,
       "uniques": 1
     }
   ],
