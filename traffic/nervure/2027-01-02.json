@@ -1,0 +1,190 @@
+{
+  "views": {
+    "count": 7,
+    "uniques": 6,
+    "views": [
+      {
+        "timestamp": "2026-12-19T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-20T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-21T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-22T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-23T00:00:00Z",
+        "count": 4,
+        "uniques": 4
+      },
+      {
+        "timestamp": "2026-12-24T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-25T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-26T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-27T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-28T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-29T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2026-12-30T00:00:00Z",
+        "count": 3,
+        "uniques": 2
+      },
+      {
+        "timestamp": "2026-12-31T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      },
+      {
+        "timestamp": "2027-01-01T00:00:00Z",
+        "count": 0,
+        "uniques": 0
+      }
+    ]
+  },
+  "clones": {
+    "count": 220,
+    "uniques": 168,
+    "clones": [
+      {
+        "timestamp": "2026-12-19T00:00:00Z",
+        "count": 19,
+        "uniques": 17
+      },
+      {
+        "timestamp": "2026-12-20T00:00:00Z",
+        "count": 11,
+        "uniques": 11
+      },
+      {
+        "timestamp": "2026-12-21T00:00:00Z",
+        "count": 12,
+        "uniques": 12
+      },
+      {
+        "timestamp": "2026-12-22T00:00:00Z",
+        "count": 10,
+        "uniques": 10
+      },
+      {
+        "timestamp": "2026-12-23T00:00:00Z",
+        "count": 10,
+        "uniques": 10
+      },
+      {
+        "timestamp": "2026-12-24T00:00:00Z",
+        "count": 11,
+        "uniques": 11
+      },
+      {
+        "timestamp": "2026-12-25T00:00:00Z",
+        "count": 10,
+        "uniques": 10
+      },
+      {
+        "timestamp": "2026-12-26T00:00:00Z",
+        "count": 15,
+        "uniques": 14
+      },
+      {
+        "timestamp": "2026-12-27T00:00:00Z",
+        "count": 19,
+        "uniques": 16
+      },
+      {
+        "timestamp": "2026-12-28T00:00:00Z",
+        "count": 21,
+        "uniques": 15
+      },
+      {
+        "timestamp": "2026-12-29T00:00:00Z",
+        "count": 22,
+        "uniques": 17
+      },
+      {
+        "timestamp": "2026-12-30T00:00:00Z",
+        "count": 21,
+        "uniques": 15
+      },
+      {
+        "timestamp": "2026-12-31T00:00:00Z",
+        "count": 26,
+        "uniques": 17
+      },
+      {
+        "timestamp": "2027-01-01T00:00:00Z",
+        "count": 13,
+        "uniques": 12
+      }
+    ]
+  },
+  "referrers": [],
+  "paths": [
+    {
+      "path": "/nervurejs/nervure",
+      "title": "Overview",
+      "count": 2,
+      "uniques": 2
+    },
+    {
+      "path": "/nervurejs/nervure/commit/4277659fff8afc3dc84200853ecc21ee24689f57",
+      "title": "/commit/4277659fff8afc3dc84200853ecc21ee24689f57",
+      "count": 2,
+      "uniques": 2
+    },
+    {
+      "path": "/nervurejs/nervure/releases/tag/avatars-v0.1.0",
+      "title": "/releases/tag/avatars-v0.1.0",
+      "count": 1,
+      "uniques": 1
+    },
+    {
+      "path": "/nervurejs/nervure/releases/tag/emoji-color-v0.1.0",
+      "title": "/releases/tag/emoji-color-v0.1.0",
+      "count": 1,
+      "uniques": 1
+    },
+    {
+      "path": "/nervurejs/nervure/releases/tag/emoji-v0.1.0",
+      "title": "/releases/tag/emoji-v0.1.0",
+      "count": 1,
+      "uniques": 1
+    }
+  ],
+  "forks": 0,
+  "stars": 0,
+  "watchers": 0
+}
